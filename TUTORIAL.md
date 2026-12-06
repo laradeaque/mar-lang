@@ -44,19 +44,7 @@ The source uses f-strings, which require Python 3.6 or newer. The repository doe
 
 ### 1.4 Run a source file
 
-From inside `Mar/`, pass the path to a Mar file as the first argument:
-
-```bash
-python main.py Examples/sample.mar
-# Expected: the sample program runs and prints its demonstration output; exact lines are determined by the checked-in sample.mar file.
-```
-
-The general command is:
-
-```bash
-python main.py path/to/program.mar
-# Expected: Mar reads and interprets that file, printing the program's output if lexing, parsing and execution succeed.
-```
+From inside `Mar/`, pass the path to a Mar file as the first argument. For example, `python main.py Examples/sample.mar` runs the repository's sample. The general command shape is `python main.py path/to/program.mar`; its output depends on the file you supply.
 
 Paths are resolved relative to the shell's current working directory. Running from `Mar/` is also the simplest way to use the bundled modules, because the module loader checks the current directory and the interpreter's `Mar/lib/` directory.
 
@@ -66,7 +54,8 @@ Run the entry point without a filename:
 
 ```bash
 python main.py
-# Expected: the interactive prompt starts and displays the Mar version banner.
+# Expected startup banner: Martha Version 0.0.1 -- Laradespace Inc.
+# The shell then displays its numbered prompt.
 ```
 
 The shell uses Python's `cmd` module and parses one entered line at a time. Use a file for multi-line blocks, functions and classes; the shell is not a general multi-line editor.
@@ -550,7 +539,7 @@ from math use pi, pow
 let radius = 7
 let area = pi * pow(radius, 2)
 print(area)
-# Expected output: 153.86
+# Expected output: 153.93804002589985
 ```
 
 The bundled `Mar/lib/math.mar` defines `pi` and `pow`. The source defines `pi` as an approximation, so the displayed area follows that module's value and implementation.
@@ -558,9 +547,9 @@ The bundled `Mar/lib/math.mar` defines `pi` and `pow`. The source defines `pi` a
 The parser also accepts an alias after `as`:
 
 ```mar
-from sys use sys as smap
-print(smap.fs)
-# Expected output: the value of the fs member exported by the bundled sys module; the exact value depends on that module's current implementation.
+from sys use fs
+print(fs)
+# Expected output: WindowsFileSystem
 ```
 
 The module loader searches paths relative to the current working directory and the bundled `Mar/lib/` folder. The examples use `sys` helpers such as `memoryview`, `heapview` and `stackview`.
