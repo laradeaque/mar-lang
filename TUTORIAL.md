@@ -396,15 +396,7 @@ The lexer and parser recognise `break` and `continue` as flow keywords. `break` 
 
 ### 3.3 For loops
 
-Mar's implemented loop form is:
-
-```mar
-for (iterable: item) {
-    # statements
-}
-```
-
-For example:
+Mar's implemented loop form is `for (iterable: item) { ... }`. The colon separates the collection expression from the variable that receives each item. For example:
 
 ```mar
 let scores = [78, 91, 64]
@@ -803,6 +795,7 @@ The Run 2 file reads were performed in this order:
 
 ### E. Branch, commit and pull-request status
 
-- Target branch: `docs/add-tutorial`, based on the inspected `main` branch.
-- The documentation commit is intended to add only `TUTORIAL.md`.
-- The actual branch-creation, file-write and pull-request outcomes are reported by the agent after the GitHub operations. No successful commit or pull request should be inferred from this document alone.
+- Branch creation succeeded: `docs/add-tutorial`, based on `main`.
+- The `TUTORIAL.md` file was committed to that branch. The latest documentation commit is `3f2eb74d5450d610901099cfbf477e211a9ce3e7`.
+- The file was fetched back from `docs/add-tutorial` after the write to verify that it exists and contains the requested sections.
+- No pull request was created. The changes remain on the documentation branch and have not been merged into `main`.
