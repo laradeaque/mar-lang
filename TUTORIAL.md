@@ -3,6 +3,7 @@
 > **Implementation target:** `laradeaque/mar-lang`, branch `main` at the time of review.
 >
 > Mar is an experimental interpreted language implemented in Python. This guide describes what the checked-in lexer, parser and interpreter actually accept and execute. It does not assume Python, JavaScript or C syntax where Mar differs.
+> This documentation was created with ChatGPT + Agents.
 
 ## 1. Overview & Setup
 
